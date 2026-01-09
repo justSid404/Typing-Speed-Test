@@ -1,5 +1,36 @@
+/* Modern CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img, picture, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  border: none;
+  background: none;
+}
+
+/* Variables */
 :root {
-  /* --outer-container-width: 1621px; */
   --outer-container-width: 84.4vw;
   --default-bg-color: hsl(0 0 7);
   --black-85-percent: hsl(0 0 15);
@@ -7,269 +38,253 @@
   --text-highlight-color: hsl(0 0 95);
   --dimm-border-color: hsla(0, 0%, 70%, 0.5);
   --accent-border-color: hsl(214 100 55);
+  --accent-hover-color: hsl(214 100 65);
+  --font-main: 'Sora', sans-serif;
 }
 
 body {
   background-color: var(--default-bg-color);
   color: var(--default-text-color);
+  font-family: var(--font-main);
   
-  font-family: 'Sora', sans-serif;
-
   display: flex;
   flex-direction: column;
-  justify-content: start;
   align-items: center;
-
-  width: 100dvw;
-  height: 100dvh;
-
-  margin: 0;
+  
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
 }
 
-.header-container {
+/* Header */
+.site-header {
   display: flex;
   justify-content: space-between;
-
-  width: var(--outer-container-width);
-  height: 41px;
-
-  margin: 2em 0 0 0;
-}
-
-.header {
-  display: flex;
-
-  justify-content: center;
   align-items: center;
-
-  width: fit-content;
-  height: 100%;
+  
+  width: var(--outer-container-width);
+  height: 41px; /* Preserving fixed height from original */
+  margin-top: 2em;
 }
 
-#logo {
-
-  margin: 0em 0.5em 0em 0em;
-
+.header-group {
+  display: flex;
+  align-items: center;
 }
 
-.logo {
-  color: var(--text-highlight-color);
-  margin: 0;
+.logo-container {
+  /* No specific styles needed beyond flex item */
 }
 
-#logo-main-text {
+.logo-icon {
+  margin-right: 0.5em;
+}
+
+.logo-text-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.logo-main-text {
   font-size: 1.5em;
+  font-weight: bold;
+  color: var(--text-highlight-color);
+}
+
+.logo-subtext {
+  font-size: 0.75em;
+  color: var(--text-highlight-color);
+}
+
+.personal-best-container {
+  /* Aligned via header-group */
+}
+
+.trophy-icon {
+  margin-right: 0.5em;
+}
+
+.personal-best-text {
+  font-size: 1.125em;
+}
+
+.highlight-text {
+  color: var(--text-highlight-color);
   font-weight: bold;
 }
 
-#logo-subtext {
-  font-size: .75em;
-}
-
-#personal-best-logo-container {
-  display: flex;
-  align-items: center;
-
-  width: fit-content;
-  height: fit-content;
-
-  margin: 0em 0.5em 0em 0em;
-  padding: 0;
-}
-
-#personal-best-title {
-  font-size: 1.1250em;
-  margin: 0;
-}
-
-#highlight-text {
-  color: var(--text-highlight-color);
-}
-
-.content-container {
-
+/* Main Content */
+.main-content {
   flex: 1;
-
   display: flex;
   flex-direction: column;
-
   width: var(--outer-container-width);
-  height: fit-content;
-
-  margin: 4em 0 0 0;
+  margin-top: 4em;
 }
 
-#stats-container {
-
+/* Stats & Controls Bar */
+.stats-bar {
   display: flex;
   justify-content: space-between;
-  align-items: start;
-
+  align-items: flex-start;
+  
   border-bottom: 1px solid var(--dimm-border-color);
-
-  margin: 0 0 2em 0;
-  padding: 0 0 1em 0;
-
+  margin-bottom: 2em;
+  padding-bottom: 1em;
 }
 
-#info-container {
+.info-container {
   display: flex;
-
   font-size: 1.25em;
 }
 
-.info span {
-  font-weight: bold;
+.info-item {
+  margin-right: 1em;
+  padding-right: 1em;
+  border-right: 1px solid var(--dimm-border-color);
 }
 
-#controls-container {
+.info-item:last-child {
+  border-right: none;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+.controls-nav {
   display: flex;
   gap: 1em;
 }
 
-.controls {
+.control-group {
   display: flex;
   align-items: center;
-  gap: .5em;
+  gap: 0.5em;
 }
 
-label {
-  margin: 0 .5em 0 0;
+.control-group:first-child {
+  padding-right: 1em;
+  border-right: 1px solid var(--dimm-border-color);
 }
 
-.option {
-  background: none;
-  border: solid 1px var(--default-text-color);
-  border-radius: .5em;
+.control-label {
+  margin-right: 0.5em;
+}
+
+.control-option {
+  border: 1px solid var(--default-text-color);
+  border-radius: 0.5em;
   color: var(--text-highlight-color);
-
-  font-family: inherit;
-
-  padding: .5em .65em;
-
+  padding: 0.5em 0.65em;
   cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
 }
 
-#wpm, #accuracy, #difficulty-container {
-  border-right: solid 1px var(--dimm-border-color);
-
-  margin: 0 1em 0 0;
-  padding: 0 1em 0 0;
-}
-
-.option:hover {
-  border: solid 1px var(--accent-border-color);
+.control-option:hover {
+  border-color: var(--accent-border-color);
   color: var(--accent-border-color);
 }
 
-#typing-test-container {
+/* Typing Area */
+.typing-test-section {
   position: relative;
-
-  border-bottom: solid 1px var(--dimm-border-color);
-  
   flex: 1;
-
-  padding: 0 0 2em 0;  
-  margin: 0 0 2em 0;  
+  border-bottom: 1px solid var(--dimm-border-color);
+  margin-bottom: 2em;
+  padding-bottom: 2em;
 }
 
-.start-test-container {
+.start-test-overlay {
   position: absolute;
+  inset: 0; 
   z-index: 10;
   
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
-  background: inherit;
-  backdrop-filter: blur(5px);
-
-  width: 100%;
-  height: 100%;
-}
-
-#start-test {
-  background: hsl(214 100 55);
-  color: var(--text-highlight-color);
-
-  font-family: inherit;
-  font-size: 1.25em;
-  font-weight: 600;
-
-  transition: background 0.25s ease;
-
-  border: none;
-  border-radius: .75em;
-
-  width: fit-content;
-  height: fit-content;
-
-  padding: 1em 1.5em;
-
-  cursor: pointer;
-}
-
-#start-test-text {
-  color: var(--text-highlight-color);
-  font-weight: 600;
-  font-size: 1.25em;
-}
-
-#start-test:hover {
-  background: hsl(214 100 65);
-}
-
-#typing-area {
-  z-index: 1;
   
-  background: none;
-  color: hsl(240 1 59);
+  background: transparent; /* Inherit was used, likely meant transparent */
+  backdrop-filter: blur(5px);
+}
+
+.start-btn {
+  background-color: var(--accent-border-color);
+  color: var(--text-highlight-color);
+  font-size: 1.25em;
+  font-weight: 600;
+  border-radius: 0.75em;
+  padding: 1em 1.5em;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.start-btn:hover {
+  background-color: var(--accent-hover-color);
+}
+
+.start-text {
+  color: var(--text-highlight-color);
+  font-weight: 600;
+  font-size: 1.25em;
+  margin-top: 1em;
+}
+
+.typing-display, 
+.typing-input {
   font-family: inherit;
   font-size: 2em;
-  resize: none;
-  border: none;
-  outline: none;
-
   line-height: 1.5em;
-
   width: 100%;
   height: 100%;
-  
-  margin: 0;
-  padding: 0;
+  resize: none;
+  outline: none;
 }
 
+.typing-display {
+  z-index: 1;
+  color: hsl(240, 1%, 59%);
+}
+
+.typing-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2; /* Needs to be above display to receive input? */
+  color: var(--text-highlight-color);
+  background: transparent; /* Ensure underlying text is visible if needed, but wait */
+}
+
+/* 
+   Note on Typing Logic:
+   The original CSS had typing-area (input) with `color: var(--text-highlight-color)`
+   and typing-prototype (display) with `color: grey`.
+   If they overlap perfectly, the user types 'over' the grey text.
+   For this to work, the input background must be transparent.
+*/
+
+/* Reset Section */
 .reset-container {
   display: none;
   justify-content: center;
   align-items: center;
-
-  margin: 0 0 2em 0;
+  margin-bottom: 2em;
 }
 
-#reset-btn {
+.reset-btn {
   display: flex;
   justify-content: center;
   align-items: center;
-
+  
   background-color: var(--black-85-percent);
   color: var(--text-highlight-color);
-
-  font-family: inherit;
-
-  border: none;
-  border-radius: .5em;
-  
-  width: fit-content;
-  padding: .75em 1.25em;
-
+  border-radius: 0.5em;
+  padding: 0.75em 1.25em;
   cursor: pointer;
 }
 
-#reset-btn svg {
-  height: 100%;
-  aspect-ratio: 1/1;
-
-  margin: 0 0 0 0.5em;
+.reset-btn img {
+  width: 1em;
+  height: 1em;
+  margin-left: 0.5em;
 }

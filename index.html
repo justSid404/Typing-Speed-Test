@@ -8,7 +8,8 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap"
       rel="stylesheet"
-    />
+    />  
+    <link rel="icon" type="image/x-icon" href="icons/logo.svg">
     <link rel="stylesheet" href="styles/default-theme.css" />
     <title>Typing Speed Test</title>
   </head>
@@ -39,71 +40,7 @@
 
     <!-- Main Application Content -->
     <main class="main-content">
-      <!-- Top Bar: Live Stats and Settings -->
-      <div class="stats-bar">
-        <!-- Live Statistics (WPM, Accuracy, Time) -->
-        <div class="info-container">
-          <div class="info-item" id="wpm">
-            WPM: <span class="highlight-text">0</span>
-          </div>
-          <div class="info-item" id="accuracy">
-            Accuracy: <span class="highlight-text">0%</span>
-          </div>
-          <div class="info-item" id="time">
-            Time: <span class="highlight-text">0:60</span>
-          </div>
-        </div>
 
-        <!-- Settings Navigation (Difficulty & Mode) -->
-        <nav class="controls-nav">
-          <div class="control-group">
-            <label class="control-label">Difficulty: </label>
-            <button class="control-option" id="difficulty-easy">Easy</button>
-            <button class="control-option" id="difficulty-medium">
-              Medium
-            </button>
-            <button class="control-option" id="difficulty-hard">Hard</button>
-          </div>
-          <div class="control-group">
-            <label class="control-label">Mode: </label>
-            <button class="control-option" id="mode-timed">Timed(60s)</button>
-            <button class="control-option" id="mode-passage">Passage</button>
-          </div>
-        </nav>
-      </div>
-
-      <!-- Typing Area Section -->
-      <section class="typing-test-section">
-        <!-- Start Screen Overlay -->
-        <div class="start-test-overlay">
-          <button id="start-test" class="start-btn">Start Typing Test</button>
-          <p class="start-text">Or click the text and start typing</p>
-        </div>
-
-        <!-- Hidden Input & Visual Display -->
-        <textarea
-          id="typing-area"
-          class="typing-input"
-          spellcheck="false"
-        ></textarea>
-        <div id="typing-prototype" class="typing-display">
-          The archaeological expedition unearthed artifacts that complicated
-          prevailing theories about Bronze Age trade networks. Obsidian from
-          Anatolia, lapis lazuli from Afghanistan, and amber from the Baltic—all
-          discovered in a single Mycenaean tomb—suggested commercial connections
-          far more extensive than previously hypothesized. "We've underestimated
-          ancient peoples' navigational capabilities and their appetite for
-          luxury goods," the lead researcher observed. "Globalization isn't as
-          modern as we assume."
-        </div>
-      </section>
-
-      <!-- Reset / Restart Controls -->
-      <div class="reset-container">
-        <button id="reset-btn" class="reset-btn">
-          Restart Test <img src="./icons/reset-icon.svg" alt="Reset" />
-        </button>
-      </div>
     </main>
     <script src="scripts/index.js"></script>
   </body>

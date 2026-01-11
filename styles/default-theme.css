@@ -395,6 +395,8 @@ body {
   border: none;
   border-radius: 0.5em;
 
+  font-weight: bold;
+
   width: fit-content;
 
   margin-top: 5em;

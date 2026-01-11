@@ -1,4 +1,4 @@
-const timeLimit = 5;
+const timeLimit = 60;
 let timeCounter = timeLimit;
 let timerIntervalId = '';
 

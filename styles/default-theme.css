@@ -39,10 +39,12 @@ input, button, textarea, select {
   --dimm-border-color: hsla(0, 0%, 70%, 0.5);
   --accent-border-color: hsl(214 100 55);
   --accent-hover-color: hsl(214 100 65);
+  --green-checkmark-color: hsl(140, 63%, 57%);
   --font-main: 'Sora', sans-serif;
 }
 
 body {
+  position: relative;
   background-color: var(--default-bg-color);
   color: var(--default-text-color);
   font-family: var(--font-main);
@@ -94,7 +96,7 @@ body {
 
 .logo-subtext {
   font-size: 0.75em;
-  color: var(--text-highlight-color);
+  color: var(--default-text-color);
 }
 
 .personal-best-container {
@@ -121,6 +123,32 @@ body {
   flex-direction: column;
   width: var(--outer-container-width);
   margin-top: 4em;
+}
+
+.main-content-fade-in {
+  animation: fade-in 0.25s ease-in 0s 1 normal forwards;
+}
+
+.main-content-fade-out {
+  animation: fade-out 0.25s ease-in 0s 1 normal forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 /* Stats & Controls Bar */
@@ -256,11 +284,11 @@ body {
 }
 
 /* 
-   Note on Typing Logic:
-   The original CSS had typing-area (input) with `color: var(--text-highlight-color)`
-   and typing-prototype (display) with `color: grey`.
-   If they overlap perfectly, the user types 'over' the grey text.
-   For this to work, the input background must be transparent.
+  Note on Typing Logic:
+  The original CSS had typing-area (input) with `color: var(--text-highlight-color)`
+  and typing-prototype (display) with `color: grey`.
+  If they overlap perfectly, the user types 'over' the grey text.
+  For this to work, the input background must be transparent.
 */
 
 /* Reset Section */
@@ -287,4 +315,159 @@ body {
   width: 1em;
   height: 1em;
   margin-left: 0.5em;
+}
+
+.green-checkmark-icon {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+
+  /* width: 4em; */
+  height: 4em;
+
+  margin: 1em 0 2em 0;
+}
+
+.green-checkmark-icon img {
+  position: absolute;
+  z-index: 3;
+}
+
+.green-checkmark-bg1, .green-checkmark-bg2 {
+  position: absolute;
+  background-color: var(--green-checkmark-color);
+  border-radius: 50%;
+}
+
+.green-checkmark-bg1 {
+  z-index: 1;
+  top: -1em;
+
+  opacity: 0.2;
+  mask: radial-gradient(circle, transparent 1.75em, black 1.75em);
+
+  width: 6em;
+  height: 6em;
+}
+
+.green-checkmark-bg2 {
+  z-index: 0;
+  top: -2em;
+
+  opacity: 0.1;
+  mask: radial-gradient(circle, transparent 1.75em, black 1.75em);
+  
+  width: 8em;
+  height: 8em;
+}
+
+.test-completed-text-container, .highscore-text-container {
+  text-align: center;
+}
+
+.test-completed-text, .highscore-text {
+  color: var(--text-highlight-color);
+
+  font-size: 2.25em;
+
+  margin: 0.75em 0 0.3em 0;
+}
+
+.test-completed-subtext, .highscore-subtext {
+  font-size: 1.05em;
+
+  margin: 1em 0 2.5em 0;
+}
+
+.test-stats-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
+}
+
+.stats-container {
+  text-align: left;
+  border: 1px solid var(--dimm-border-color);
+  color: var(--default-text-color);
+  border-radius: 0.5em;
+
+  font-size: 1.2em;
+
+  width: 10%;
+
+  padding: 0.75em 1.25em;
+}
+
+.stats-container p {
+  color: var(--text-highlight-color);
+  font-size: 1.2em;
+  font-weight: bold;
+
+  padding-top: 0.5em;
+}
+
+.try-again-container {
+  display: flex;
+  justify-content: center;
+}
+
+#try-again-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: white;
+  border: none;
+  border-radius: 0.5em;
+
+  font-weight: bold;
+
+  width: fit-content;
+
+  margin-top: 5em;
+  padding: .5em 1em;
+
+  cursor: pointer;
+}
+
+#try-again-btn img {
+  display: inline;
+  filter: brightness(0);
+
+  margin: 0;
+  margin-left: 0.5em;
+  padding: 0;
+}
+
+#try-again-btn:hover {
+  filter: brightness(80%);
+}
+
+.icon {
+  position: absolute;
+}
+
+.red-star-icon {
+  top: 28%;
+  left: 20%;
+}
+
+.spark-icon {
+  top: 55%;
+  left: 80%;
+}
+
+.confetti-popped-bg {
+  z-index: -1;
+  left: calc((100dvw - 100%)/2);
+  bottom: 0%;
+
+  object-fit: cover;
+  
+  width: calc(100% + (100dvw - 100%));
+  height: 35%;
+
+  margin: 0;
+  padding: 0;
 }

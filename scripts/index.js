@@ -3,14 +3,15 @@ let timeCounter = timeLimit;
 let timerIntervalId = '';
 
 let wpm = 0;
+let highestWpm = 0;
 let accuracy = 0;
 let characters = 0;
-
-const mainContainerEl = document.querySelector('.main-content');
 
 //Most Element variables are commented because the elements are later replaced
 //which makes the Element variables useless
 // const timerEl = document.getElementById('time-value');
+
+const mainContainerEl = document.querySelector('.main-content');
 
 const difficultyEasyBtnEl = document.getElementById('difficulty-easy');
 const difficultyMediumBtnEl = document.getElementById('difficulty-medium');
@@ -18,7 +19,6 @@ const difficultyHardBtnEl = document.getElementById('difficulty-hard');
 
 // const startTestBtnEl = document.getElementById('start-test');
 // const startTestContainerEl = document.querySelector('.start-test-overlay');
-
 // const resetContainerEl = document.querySelector('.reset-container');
 // const resetBtnEl = document.getElementById('reset-btn');
 
@@ -117,6 +117,32 @@ const testCompletedScreenElements = `
       </div>
       <img class="icon red-star-icon" src="./icons/red-star.svg" alt="red star icon">
       <img class="icon spark-icon" src="./icons/spark.svg" alt="spark icon">`;
+const highestScoreScreenElements = `
+      <div class="green-checkmark-icon">
+        <img src="./icons/confetti.svg" alt="Green circular checkmark">
+      </div>
+      <div class="highscore-text-container">
+        <h1 class="highscore-text">High Score Smashed!</h1>
+        <p class="highscore-subtext">You’re getting faster. That was incredible typing.</p>
+      </div>
+      <div class="test-stats-container">
+        <div class="stats-container wpm-container">
+          <label for="word per minute label">WPM:</label>
+          <p class="word-per-minute-value">0</p>
+        </div>
+        <div class="stats-container accuracy-container">
+          <label for="accurary per minute label">Accurary:</label>
+          <p class="accurary-per-minute-value">0%</p>
+        </div>
+        <div class="stats-container characters-container">
+          <label for="correct and wrong characters count label">Characters:</label>
+          <p class="correct-and-wrong-value">0/0</p>
+        </div>
+      </div>
+      <div class="try-again-container">
+        <button id="try-again-btn">Beat This Score<img src="./icons/reset-icon.svg" alt="Try Again" /></button>
+      </div>
+      <img class="icon confetti-popped-bg" src="./icons/confetti-popped.svg" alt="confetti popped background">`;
 
 renderTypingTestScreen();
 
@@ -144,9 +170,19 @@ function addEventListeners() {
     timerIntervalId = setInterval(() => {
       timeCounter--;
       document.getElementById('time-value').textContent = formatTime();
-      if(timeCounter <= 0) {
+
+      //if timeCounter is 0 or less and Score is less than or same as the Highest score
+      //timer is stopped and after delay of 1 sec, Test Completed Screen is rendered
+      if(timeCounter <= 0 && wpm <= highestWpm) {
         clearInterval(timerIntervalId);
         setTimeout(renderTestCompletedScreen, 1000);
+      }
+      
+      //if timeCounter is 0 or less and Score is more than the Highest score
+      //timer is stopped and after delay of 1 sec, Highest Score Screen is rendered
+      else if(timeCounter <= 0 && wpm > highestWpm) {
+        clearInterval(timerIntervalId);
+        setTimeout(renderHighestScoreScreen, 1000);
       }
     }, 1000);
 
@@ -184,16 +220,55 @@ function addEventListenersTestComplete() {
   });
 }
 
+//This function adds eventListener to Try again / Beat This Score button in Highest Score screen
+function addEventListenersHighestScore() {
+  document.getElementById('try-again-btn').addEventListener('click', (event) => {
+    renderTypingTestScreen();
+  });
+}
+
 //This function renders Typing Test Screen
 function renderTypingTestScreen() {
-  mainContainerEl.innerHTML = typyingTestScreenElements;
-  timeCounter = timeLimit;
-  document.getElementById('time-value').textContent = formatTime();
-  addEventListeners();
+  animateFadeOut();
+  setTimeout(() => {
+    animateFadeIn();
+    mainContainerEl.innerHTML = typyingTestScreenElements;
+    timeCounter = timeLimit;
+    document.getElementById('time-value').textContent = formatTime();
+    addEventListeners();
+  }, 250);
 }
 
 //This function renders Test Completed Screen
 function renderTestCompletedScreen() {
-  mainContainerEl.innerHTML = testCompletedScreenElements;
-  addEventListenersTestComplete();
+  animateFadeOut();
+  setTimeout(() => {
+    animateFadeIn();
+    mainContainerEl.innerHTML = testCompletedScreenElements;
+    addEventListenersTestComplete();
+  }, 250);
+}
+
+//This function renders Highest Score Screen
+function renderHighestScoreScreen() {
+  animateFadeOut();
+  setTimeout(() => {
+    animateFadeIn();
+    mainContainerEl.innerHTML = highestScoreScreenElements;
+    addEventListenersHighestScore();
+  }, 250);
+}
+
+//This function animates fade-in to main-content element
+function animateFadeIn() {
+  mainContainerEl.classList.remove('main-content-fade-in');
+  mainContainerEl.classList.remove('main-content-fade-out');
+  mainContainerEl.classList.add('main-content-fade-in');
+}
+
+//This function animates fade-out to main-content element
+function animateFadeOut() {
+  mainContainerEl.classList.remove('main-content-fade-in');
+  mainContainerEl.classList.remove('main-content-fade-out');
+  mainContainerEl.classList.add('main-content-fade-out');
 }
